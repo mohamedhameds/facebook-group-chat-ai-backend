@@ -18,6 +18,10 @@
       "selector": "a"
     },
     {
+      "action": "wait",
+      "selector": "body"
+    },
+    {
       "action": "extract",
       "selector": "body"
     },
