@@ -1,12 +1,21 @@
 {
-  "name": "multi-step-public-browser-check",
+  "name": "multi-step-public-browser-interaction-check",
   "allowedHosts": [
-    "example.com"
+    "example.com",
+    "iana.org"
   ],
   "steps": [
     {
       "action": "goto",
       "url": "https://example.com"
+    },
+    {
+      "action": "wait",
+      "selector": "h1"
+    },
+    {
+      "action": "click",
+      "selector": "a"
     },
     {
       "action": "extract",
