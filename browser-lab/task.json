@@ -1,4 +1,23 @@
 {
-  "name": "public-page-smoke-test",
-  "url": "https://example.com"
+  "name": "multi-step-public-browser-check",
+  "allowedHosts": [
+    "example.com"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://example.com"
+    },
+    {
+      "action": "extract",
+      "selector": "h1"
+    },
+    {
+      "action": "extract",
+      "selector": "body"
+    },
+    {
+      "action": "screenshot"
+    }
+  ]
 }
