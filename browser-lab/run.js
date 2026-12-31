@@ -88,6 +88,8 @@ async function main() {
           case "extract": {
             const selector = step.selector || "body";
             const locator = page.locator(selector).first();
+            const count = await page.locator(selector).count();
+            if (count === 0) throw new Error(`No element matched selector: ${selector}`);
             entry.text = (await locator.innerText({ timeout: 10000 })).slice(0, MAX_TEXT);
             entry.ok = true;
             break;
@@ -111,6 +113,16 @@ async function main() {
       } catch (error) {
         entry.error = String(error.message || error).slice(0, 500);
         results.push(entry);
+        const failedResult = {
+          ok: false,
+          task: task.name || "browser-task",
+          failedStep: index + 1,
+          finalUrl: page.url(),
+          results,
+          completedAt: new Date().toISOString()
+        };
+        fs.writeFileSync(path.join(outputDir, "result.json"), JSON.stringify(failedResult, null, 2));
+        console.error(JSON.stringify(failedResult, null, 2));
         throw new Error(`Step ${index + 1} failed: ${entry.error}`);
       }
       results.push(entry);
