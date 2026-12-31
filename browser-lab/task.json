@@ -11,7 +11,7 @@
     },
     {
       "action": "wait",
-      "selector": "h1"
+      "selector": "body"
     },
     {
       "action": "click",
