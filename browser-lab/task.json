@@ -10,10 +10,6 @@
     },
     {
       "action": "extract",
-      "selector": "h1"
-    },
-    {
-      "action": "extract",
       "selector": "body"
     },
     {
