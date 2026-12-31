@@ -33,6 +33,9 @@ jobs:
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
 
+      - name: Validate task configuration
+        run: node -e "const t=require('./browser-lab/task.json'); if(!Array.isArray(t.steps)||!t.allowedHosts?.length) process.exit(1); console.log('Task configuration valid:', t.steps.length, 'steps')"
+
       - name: Run isolated browser task
         run: node browser-lab/run.js
 
